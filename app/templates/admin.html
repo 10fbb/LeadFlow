@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LeadFlow — заявки</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span>LF</span> LeadFlow</div><div class="admin-label">Панель менеджера</div></header>
+<main class="dashboard">
+    <section class="dashboard-head"><div><p class="eyebrow">ЗАЯВКИ</p><h1>Воронка продаж</h1></div><a class="api-link" href="/docs">API Docs ↗</a></section>
+    <section class="stats">
+        <div><span>Всего</span><strong>{{ statistics.total }}</strong></div>
+        <div><span>Новые</span><strong>{{ statistics.new }}</strong></div>
+        <div><span>В работе</span><strong>{{ statistics.in_progress }}</strong></div>
+        <div><span>Успешные</span><strong>{{ statistics.won }}</strong></div>
+    </section>
+    <nav class="filters"><a class="{{ 'active' if not selected_status else '' }}" href="/admin">Все</a>{% for status in statuses %}<a class="{{ 'active' if selected_status == status else '' }}" href="/admin?lead_status={{ status }}">{{ {'new':'Новые','in_progress':'В работе','won':'Успешные','lost':'Отказ'}[status] }}</a>{% endfor %}</nav>
+    <section class="lead-list">
+        {% for lead in leads %}
+        <article class="lead-card">
+            <div class="lead-main"><div class="avatar">{{ lead.name[0]|upper }}</div><div><h2>{{ lead.name }}</h2><p>{{ lead.service }}</p><small>{{ lead.source }} · {{ lead.created_at.strftime('%d.%m.%Y %H:%M') }}</small></div></div>
+            <div class="contact"><strong>{{ lead.phone }}</strong><span>{{ lead.comment or 'Без комментария' }}</span></div>
+            <form action="/admin/leads/{{ lead.id }}/status" method="post"><select name="lead_status" onchange="this.form.submit()">{% for status in statuses %}<option value="{{ status }}" {{ 'selected' if lead.status == status else '' }}>{{ {'new':'Новая','in_progress':'В работе','won':'Успешно','lost':'Отказ'}[status] }}</option>{% endfor %}</select></form>
+        </article>
+        {% else %}<div class="empty">Заявок с таким статусом пока нет.</div>{% endfor %}
+    </section>
+</main>
+</body>
+</html>
+

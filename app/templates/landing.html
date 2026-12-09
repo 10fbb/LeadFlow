@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ app_name }} — заявки без потерь</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body class="landing">
+<main class="landing-grid">
+    <section class="hero">
+        <div class="brand"><span>LF</span> {{ app_name }}</div>
+        <p class="eyebrow">TELEGRAM · API · MINI CRM</p>
+        <h1>Заявки из сайта и Telegram — в одной панели</h1>
+        <p class="lead">LeadFlow собирает контакты, уведомляет менеджера и помогает вести клиента от новой заявки до сделки.</p>
+        <div class="feature-row">
+            <div><strong>2 канала</strong><span>сайт и Telegram</span></div>
+            <div><strong>REST API</strong><span>для интеграций</span></div>
+            <div><strong>4 статуса</strong><span>воронка заявок</span></div>
+        </div>
+    </section>
+    <section class="form-card">
+        <div class="card-head">
+            <span class="status-dot"></span>
+            <div><strong>Оставить заявку</strong><small>Ответим в рабочее время</small></div>
+        </div>
+        {% if request.query_params.get('sent') %}
+        <div class="success">Заявка принята. Мы скоро свяжемся с вами.</div>
+        {% endif %}
+        <form action="/request" method="post">
+            <label>Имя<input name="name" minlength="2" required placeholder="Как к вам обращаться"></label>
+            <label>Телефон<input name="phone" minlength="5" required placeholder="+7 999 000-00-00"></label>
+            <label>Услуга<select name="service_name" required><option>Telegram-бот</option><option>API-интеграция</option><option>Автоматизация</option><option>Веб-сервис</option></select></label>
+            <label>Комментарий<textarea name="comment" rows="3" placeholder="Коротко опишите задачу"></textarea></label>
+            <button type="submit">Отправить заявку</button>
+        </form>
+        <p class="privacy">Демонстрационная форма. Не вводите реальные персональные данные.</p>
+    </section>
+</main>
+</body>
+</html>
+
