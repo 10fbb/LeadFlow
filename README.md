@@ -6,6 +6,8 @@ Portfolio project: a Telegram lead-capture bot, REST API and lightweight CRM das
 
 More screenshots: [landing page](docs/screenshots/landing.png) · [OpenAPI documentation](docs/screenshots/api-docs.png)
 
+Telegram bot flow: [start](docs/screenshots/bot-start.png) · [questionnaire](docs/screenshots/bot-form.png) · [completed lead](docs/screenshots/bot-complete.png)
+
 ## Features
 
 - Telegram questionnaire built with aiogram FSM;
